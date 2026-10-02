@@ -15,6 +15,13 @@ Configure in VS Code user `settings.json`:
 `install.sh` runs once per container, after it's created. It is safe to re-run
 by hand.
 
+## GitHub CLI
+
+`install.sh` installs the latest `gh` release binary into `~/.local/bin`, as
+the container user and without root. GitHub provides no user-level install
+script for `gh`, and its apt repo needs root. The login is stored in the
+container, so run `gh auth login` again after a rebuild, or set `GH_TOKEN`.
+
 ## Claude Code
 
 `install.sh` installs the `claude` CLI and symlinks:
