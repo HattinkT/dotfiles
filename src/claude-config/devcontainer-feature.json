@@ -1,13 +1,18 @@
 {
     "id": "claude-config",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "name": "Shared Claude Code config",
-    "description": "Mounts the Docker volume claude-code-config at /home/hattinkt/.claude and points CLAUDE_CONFIG_DIR at it, so all dev containers and WSL share one Claude Code login, settings, memory and sessions.",
+    "description": "Mounts the Docker volume claude-code-config at /home/hattinkt/.claude and points CLAUDE_CONFIG_DIR at it, so all dev containers and WSL share one Claude Code login, settings, memory and sessions. The ide folder stays per container.",
     "options": {},
     "mounts": [
         {
             "source": "claude-code-config",
             "target": "/home/hattinkt/.claude",
+            "type": "volume"
+        },
+        {
+            "source": "claude-code-ide-${devcontainerId}",
+            "target": "/home/hattinkt/.claude/ide",
             "type": "volume"
         }
     ],

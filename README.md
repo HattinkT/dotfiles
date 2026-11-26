@@ -36,6 +36,13 @@ sets `CLAUDE_CONFIG_DIR` to it. The path is fixed because a feature's
 `containerEnv` cannot use variables such as `${localEnv:HOME}`, so the
 feature only fits a WSL user `hattinkt`; `install.sh` has no such limit.
 
+The `ide` subfolder is the exception: the feature mounts a volume per
+container (`claude-code-ide-<devcontainerId>`) over it. Claude Code removes
+IDE lock files whose process it cannot see, and the lock files do not record
+which environment they belong to, so with a shared `ide` folder a `claude` in
+one environment deletes the locks of the VS Code in the other, which breaks
+`/ide` there.
+
 The feature is published to `ghcr.io/hattinkt/dotfiles/claude-config` by the
 workflow in `.github/workflows` on every push to `src/`. Add it to every
 container through VS Code user `settings.json`, without touching project

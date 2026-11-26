@@ -10,10 +10,10 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write # the action tags each release (feature_<id>_<version>)
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Publish features to ghcr.io
         uses: devcontainers/action@v1
