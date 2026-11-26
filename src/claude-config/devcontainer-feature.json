@@ -1,0 +1,18 @@
+{
+    "id": "claude-config",
+    "version": "1.0.0",
+    "name": "Shared Claude Code config",
+    "description": "Mounts the Docker volume claude-code-config at /home/hattinkt/.claude and points CLAUDE_CONFIG_DIR at it, so all dev containers and WSL share one Claude Code login, settings, memory and sessions.",
+    "options": {},
+    "mounts": [
+        {
+            "source": "claude-code-config",
+            "target": "/home/hattinkt/.claude",
+            "type": "volume"
+        }
+    ],
+    "containerEnv": {
+        "CLAUDE_CONFIG_DIR": "/home/hattinkt/.claude"
+    },
+    "postStartCommand": "/usr/local/share/claude-config/check-mount.sh"
+}
