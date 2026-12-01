@@ -34,6 +34,10 @@ if ! command -v gh &> /dev/null && [ ! -x "$HOME/.local/bin/gh" ]; then
   install_gh
 fi
 
+# clangd user config: applies to every project, unlike a project .clangd.
+mkdir -p "$HOME/.config/clangd"
+install -m 644 "$(dirname "$0")/clangd/config.yaml" "$HOME/.config/clangd/config.yaml"
+
 if ! grep -q '.local/bin' ~/.bashrc 2>/dev/null; then
   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
 fi

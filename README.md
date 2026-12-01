@@ -83,3 +83,13 @@ add the feature with
 the container user and without root. GitHub provides no user-level install
 script for `gh`, and its apt repo needs root. The login is stored in the
 container, so run `gh auth login` again after a rebuild, or set `GH_TOKEN`.
+
+## clangd
+
+`install.sh` installs `clangd/config.yaml` as the clangd user config
+(`~/.config/clangd/config.yaml`). It switches off diagnostics, clang-tidy and
+the include cleanup hints in headers under `/usr`, such as the C++ standard
+library. Since clangd 17 the include cleanup hints are on by default and show
+up in every header opened in the editor, whatever the project. A project
+`.clangd` only applies to files inside the project, so it cannot cover these.
+Restart the clangd language server after a change.

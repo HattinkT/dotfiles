@@ -1,0 +1,16 @@
+# clangd user config, installed to ~/.config/clangd/config.yaml by install.sh.
+# Project settings belong in the project's own .clangd.
+
+---
+# System and compiler headers, such as /usr/include/c++: only for reading and
+# navigation. Since clangd 17 the include cleanup hints are on by default and
+# show up in any header opened in the editor.
+If:
+  PathMatch: /usr/.*
+Diagnostics:
+  Suppress: '*'
+  ClangTidy:
+    Remove: '*'
+  UnusedIncludes: None
+  MissingIncludes: None
+...
